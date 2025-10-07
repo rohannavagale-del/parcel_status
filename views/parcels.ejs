@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>View Parcels - Smart Parcel Pickup System</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>📋 All Parcels</h1>
+      <p class="subtitle">View and manage all registered parcels</p>
+      <div class="breadcrumb">
+        <a href="/">Home</a> / View Parcels
+      </div>
+    </header>
+
+    <main>
+      <div class="parcel-list">
+        <% if (parcels && parcels.length > 0) { %>
+          <% 
+            // Sort parcels to show pending first
+            const sortedParcels = [...parcels].sort((a, b) => {
+              if (a.status === 'Picked Up' && b.status !== 'Picked Up') return 1;
+              if (a.status !== 'Picked Up' && b.status === 'Picked Up') return -1;
+              return 0;
+            });
+          %>
+          <% sortedParcels.forEach(parcel => { %>
+            <div class="parcel-info <%= parcel.status === 'Picked Up' ? 'picked-up' : '' %>">
+              <div class="info-row">
+                <span class="label">Tracking ID:</span>
+                <span class="value">#<%= parcel.id %></span>
+              </div>
+              <div class="info-row">
+                <span class="label">Recipient:</span>
+                <span class="value"><%= parcel.recipient %></span>
+              </div>
+              <div class="info-row">
+                <span class="label">Contact:</span>
+                <span class="value"><%= parcel.phone %></span>
+              </div>
+              <div class="info-row">
+                <span class="label">Status:</span>
+                <span class="value status-<%= parcel.status.toLowerCase().replace(' ', '-') %>">
+                  <%= parcel.status %>
+                </span>
+              </div>
+              <div class="info-row">
+                <span class="label">Date Logged:</span>
+                <span class="value"><%= new Date(parcel.timestamp).toLocaleDateString() %></span>
+              </div>
+              <% if (parcel.status === 'Picked Up' && parcel.pickupTimestamp) { %>
+                <div class="info-row">
+                  <span class="label">Pickup Date:</span>
+                  <span class="value"><%= new Date(parcel.pickupTimestamp).toLocaleDateString() %></span>
+                </div>
+              <% } %>
+            </div>
+          <% }); %>
+        <% } else { %>
+          <div class="info-box">
+            <h3>No Parcels Found</h3>
+            <p>There are currently no parcels in the system.</p>
+          </div>
+        <% } %>
+
+        <div class="form-actions">
+          <a href="/log" class="btn btn-primary">Log New Parcel</a>
+          <a href="/" class="btn btn-outline">Back to Home</a>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <p>&copy; 2024 Smart Parcel Pickup System. All rights reserved.</p>
+    </footer>
+  </div>
+</body>
+</html>

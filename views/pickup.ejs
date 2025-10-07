@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pickup Parcel - Smart Parcel Pickup System</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>✅ Pickup Parcel</h1>
+      <p class="subtitle">Enter your pickup code to collect your parcel</p>
+      <div class="breadcrumb">
+        <a href="/">Home</a> / Pickup Parcel
+      </div>
+    </header>
+
+    <main>
+      <div class="form-container">
+        <div class="info-box">
+          <h3>Instructions</h3>
+          <ol>
+            <li>Enter the pickup code sent to your registered phone number</li>
+            <li>Verify your identity with valid ID</li>
+            <li>Collect your parcel</li>
+          </ol>
+        </div>
+
+        <form action="/pickup" method="POST">
+          <div class="form-group">
+            <label for="pickupCode">Pickup Code</label>
+            <input type="text" id="pickupCode" name="pickupCode" required 
+                   pattern="[A-Z0-9]{6}" title="6-digit alphanumeric code">
+            <small>Enter the 6-digit code you received</small>
+          </div>
+
+          <% if (error) { %>
+            <div class="info-box" style="border-left-color: var(--error-color); background: #fee2e2;">
+              <p style="color: var(--error-color);"><%= error %></p>
+            </div>
+          <% } %>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-success">Verify & Pickup</button>
+            <a href="/" class="btn btn-outline">Cancel</a>
+          </div>
+        </form>
+      </div>
+    </main>
+
+    <footer>
+      <p>&copy; 2024 Smart Parcel Pickup System. All rights reserved.</p>
+    </footer>
+  </div>
+</body>
+</html>

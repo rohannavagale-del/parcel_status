@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Success - Smart Parcel Pickup System</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="container">
+    <main class="success-container">
+      <div class="success-icon">✨</div>
+            <% if (typeof pickupSuccess !== 'undefined' && pickupSuccess) { %>
+        <h2>Pickup Successful! 🎉</h2>
+      <% } else { %>
+        <h2>Parcel Logged Successfully! 📦</h2>
+      <% } %>
+
+      <div class="parcel-info">
+        <div class="info-row">
+          <span class="label">Tracking ID:</span>
+          <span class="value">#<%= parcel.id %></span>
+        </div>
+        <div class="info-row">
+          <span class="label">Recipient:</span>
+          <span class="value"><%= parcel.recipient %></span>
+        </div>
+        <div class="info-row">
+          <span class="label">Contact:</span>
+          <span class="value"><%= parcel.phone %></span>
+        </div>
+        <% if (typeof pickupSuccess !== 'undefined' && pickupSuccess) { %>
+          <div class="info-row">
+            <span class="label">Pickup Date:</span>
+            <span class="value"><%= new Date(parcel.pickupTimestamp).toLocaleDateString() %></span>
+          </div>
+        <% } else { %>
+          <div class="info-row highlight">
+            <span class="label">Pickup Code:</span>
+            <span class="value"><%= parcel.pickupCode %></span>
+          </div>
+        <% } %>
+        <div class="info-row highlight">
+          <span class="label">Status:</span>
+          <span class="value"><%= parcel.status %></span>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <h3>Important!</h3>
+        <p>Please save your pickup code: <strong><%= parcel.pickupCode %></strong></p>
+        <p>You'll need this code when collecting your parcel.</p>
+      </div>
+
+      <div class="form-actions">
+        <a href="/" class="btn btn-primary">Back to Home</a>
+        <a href="/parcels" class="btn btn-outline">View All Parcels</a>
+      </div>
+    </main>
+
+    <footer>
+      <p>&copy; 2024 Smart Parcel Pickup System. All rights reserved.</p>
+    </footer>
+  </div>
+</body>
+</html>
